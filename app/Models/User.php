@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
@@ -21,7 +22,7 @@ class User extends Authenticatable
 
     public const ROLE_SUPER_ADMIN = UserRole::SuperAdmin->value;
     public const ROLE_ADMIN = UserRole::Admin->value;
-    public const ROLE_TEAM_MEMBER = UserRole::TeamMember->value;
+    public const ROLE_USER = UserRole::User->value;
 
     /**
      * The attributes that are mass assignable.
@@ -33,6 +34,8 @@ class User extends Authenticatable
         'email',
         'password',
         'role',
+        'is_active',
+        'avatar_path',
     ];
 
     /**
@@ -56,12 +59,14 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'role' => UserRole::class,
+            'is_active' => 'boolean',
         ];
     }
 
     public function projects(): BelongsToMany
     {
         return $this->belongsToMany(Project::class, 'project_users')
+            ->using(ProjectUser::class)
             ->withPivot(['id', 'assigned_by'])
             ->withTimestamps();
     }
@@ -69,6 +74,18 @@ class User extends Authenticatable
     public function createdProjects(): HasMany
     {
         return $this->hasMany(Project::class, 'created_by');
+    }
+
+    /** Audit rows where this user performed the action. */
+    public function activityLogs(): HasMany
+    {
+        return $this->hasMany(ActivityLog::class, 'actor_id');
+    }
+
+    /** Activity log rows where this user is the subject (e.g. profile changes). */
+    public function activitySubjects(): MorphMany
+    {
+        return $this->morphMany(ActivityLog::class, 'subject');
     }
 
 }

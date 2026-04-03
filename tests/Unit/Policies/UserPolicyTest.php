@@ -14,7 +14,7 @@ class UserPolicyTest extends TestCase
     public function test_super_admin_can_manage_users(): void
     {
         $superAdmin = User::factory()->create(['role' => User::ROLE_SUPER_ADMIN]);
-        $targetUser = User::factory()->create(['role' => User::ROLE_TEAM_MEMBER]);
+        $targetUser = User::factory()->create(['role' => User::ROLE_USER]);
         $policy = new UserPolicy();
 
         $this->assertTrue($policy->viewAny($superAdmin));
@@ -25,7 +25,7 @@ class UserPolicyTest extends TestCase
     public function test_admin_cannot_manage_other_users_but_can_view_self(): void
     {
         $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
-        $targetUser = User::factory()->create(['role' => User::ROLE_TEAM_MEMBER]);
+        $targetUser = User::factory()->create(['role' => User::ROLE_USER]);
         $policy = new UserPolicy();
 
         $this->assertFalse($policy->viewAny($admin));

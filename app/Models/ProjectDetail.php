@@ -6,6 +6,7 @@ use App\Enums\ProjectDetailType;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 class ProjectDetail extends Model
 {
@@ -39,5 +40,10 @@ class ProjectDetail extends Model
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');
+    }
+
+    public function activitySubjects(): MorphMany
+    {
+        return $this->morphMany(ActivityLog::class, 'subject');
     }
 }

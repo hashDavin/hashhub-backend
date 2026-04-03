@@ -13,12 +13,12 @@ class SuperAdminSeeder extends Seeder
     public function run(): void
     {
         User::query()->updateOrCreate(
-            ['email' => 'superadmin@hashhub.com'],
+            ['email' => 'admin@hashhub.com'],
             [
-                'name' => 'HashHub Super Admin',
-                'password' => 'SuperAdmin@123',
+                'name' => 'Admin',
+                'password' => 'Admin@123',
                 'role' => 'super_admin',
-            ]
+            ],
         );
     }
 }

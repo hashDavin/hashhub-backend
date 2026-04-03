@@ -32,7 +32,7 @@ class ProjectPolicyTest extends TestCase
     public function test_team_member_can_only_view_assigned_project(): void
     {
         $owner = User::factory()->create(['role' => User::ROLE_SUPER_ADMIN]);
-        $member = User::factory()->create(['role' => User::ROLE_TEAM_MEMBER]);
+        $member = User::factory()->create(['role' => User::ROLE_USER]);
         $project = Project::query()->create([
             'name' => 'Beta',
             'status' => 'active',
