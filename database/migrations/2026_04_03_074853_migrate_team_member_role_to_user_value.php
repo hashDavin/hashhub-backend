@@ -12,7 +12,7 @@ return new class extends Migration
 
         $driver = Schema::getConnection()->getDriverName();
         if ($driver === 'mysql') {
-            DB::statement("ALTER TABLE users MODIFY role VARCHAR(255) NOT NULL DEFAULT 'user'");
+            DB::statement("ALTER TABLE users MODIFY role VARCHAR(191) NOT NULL DEFAULT 'user'");
         }
     }
 
@@ -22,7 +22,7 @@ return new class extends Migration
 
         $driver = Schema::getConnection()->getDriverName();
         if ($driver === 'mysql') {
-            DB::statement("ALTER TABLE users MODIFY role VARCHAR(255) NOT NULL DEFAULT 'team_member'");
+            DB::statement("ALTER TABLE users MODIFY role VARCHAR(191) NOT NULL DEFAULT 'team_member'");
         }
     }
 };
