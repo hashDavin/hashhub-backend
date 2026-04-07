@@ -29,6 +29,7 @@ Route::middleware('auth:sanctum')->group(function (): void {
             Route::post('/projects/{project}/assign-users', [ProjectAssignmentController::class, 'assignUsers']);
             Route::delete('/projects/{project}/users/{user}', [ProjectAssignmentController::class, 'destroy']);
             Route::post('/projects/{project}/details', [ProjectController::class, 'detailsStore']);
+            Route::post('/projects/{project}/details/bulk', [ProjectController::class, 'detailsBulkStore']);
             Route::put('/projects/{project}/details/{detail}', [ProjectController::class, 'detailsUpdate']);
             Route::patch('/projects/{project}/details/{detail}', [ProjectController::class, 'detailsUpdate']);
             Route::delete('/projects/{project}/details/{detail}', [ProjectController::class, 'detailsDestroy']);
@@ -40,4 +41,5 @@ Route::middleware('auth:sanctum')->group(function (): void {
     Route::get('/projects/{project}/users', [ProjectAssignmentController::class, 'users']);
 
     Route::get('/projects/{project}/details', [ProjectController::class, 'detailsIndex']);
+    Route::get('/projects/{project}/details-grouped', [ProjectController::class, 'detailsIndexGrouped']);
 });
